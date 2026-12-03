@@ -1,0 +1,25 @@
+# Activate the environment
+source .venv/bin/activate
+
+# Check microphones
+sni doctor
+
+# Start the application
+sni-desktop
+
+# Open the log folder
+open logs
+
+# Stop normally: close the application window or press Ctrl+C in the terminal.
+
+# Stop remaining SNI processes
+pkill -TERM -f '[s]ni(-desktop|[[:space:]])' 2>/dev/null || true
+
+# Check: no output means all processes have stopped
+pgrep -fl '[s]ni(-desktop|[[:space:]])' || true
+
+# Force stop only if processes remain
+pkill -KILL -f '[s]ni(-desktop|[[:space:]])' 2>/dev/null || true
+
+# Exit the environment after stopping the application
+deactivate

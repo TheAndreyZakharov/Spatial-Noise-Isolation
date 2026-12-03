@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "spatial-noise-isolation"
+version = "0.1.0"
+description = "Local two-microphone spatial noise analysis and suppression"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+dependencies = [
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "sounddevice>=0.5",
+  "soundfile>=0.13",
+  "pydantic>=2.9",
+]
+
+[project.optional-dependencies]
+desktop = ["pyside6>=6.8", "pyqtgraph>=0.13", "matplotlib>=3.9"]
+reports = ["matplotlib>=3.9"]
+
+[project.scripts]
+sni = "spatial_noise_isolation.cli:main"
+sni-desktop = "spatial_noise_isolation.desktop:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-cov>=6", "hypothesis>=6", "ruff>=0.9", "mypy>=1.14"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spatial_noise_isolation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "pyqtgraph", "sounddevice", "soundfile"]
+ignore_missing_imports = true
